@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tap to Reveal: Three Major Jewish Festivals</title>
+
+  <style>
+    :root {
+      --page-bg: #f5f6fa;
+      --card-bg: #ffffff;
+      --card-border: #d5d9e2;
+      --card-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --accent: #24476b;
+      --accent-soft: #e4edf7;
+      --text-main: #1f2933;
+      --text-muted: #4b5563;
+      --radius-lg: 0.9rem;
+      --radius-pill: 999px;
+      --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.5);
+      --transition-fast: 0.18s ease-out;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at top left, #e3edf9 0, #f5f6fa 40%, #ffffff 80%);
+      font-family: var(--font-main);
+      color: var(--text-main);
+    }
+
+    .page-wrapper {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    .intro-block {
+      max-width: 780px;
+      margin-bottom: 2.25rem;
+    }
+
+    .intro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .intro-title {
+      margin: 0 0 0.75rem;
+      font-size: 1.7rem;
+      font-weight: 650;
+      color: var(--accent);
+    }
+
+    .intro-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.5rem 1rem 2rem;
+      }
+      .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .festival-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      padding: 0.9rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .festival-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(36, 71, 107, 0.1), transparent 45%, transparent);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .festival-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .festival-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0.3rem 0.1rem;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .festival-toggle:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: 0.6rem;
+    }
+
+    .festival-header-text {
+      padding-right: 0.5rem;
+    }
+
+    .festival-name {
+      margin: 0 0 0.15rem;
+      font-size: 1.05rem;
+      font-weight: 620;
+      color: var(--accent);
+    }
+
+    .festival-tagline {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .festival-icon {
+      flex-shrink: 0;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .festival-card[aria-expanded="true"] .festival-icon {
+      transform: rotate(90deg);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .festival-body {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(213, 217, 226, 0.8);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .festival-body p {
+      margin: 0 0 0.6rem;
+    }
+
+    .festival-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .festival-label {
+      display: inline-block;
+      margin-bottom: 0.35rem;
+      padding: 0.08rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: no-preference) {
+      .festival-card {
+        transition:
+          box-shadow var(--transition-fast),
+          transform var(--transition-fast),
+          border-color var(--transition-fast);
+      }
+
+      .festival-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.13);
+        border-color: rgba(36, 71, 107, 0.45);
+      }
+
+      .festival-body {
+        transition: opacity 0.18s ease-out;
+      }
+
+      .festival-body[hidden] {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper" aria-label="Three major Jewish pilgrimage festivals">
+    <section class="intro-block">
+      <div class="intro-eyebrow">Tap to reveal</div>
+      <h1 class="intro-title">Three Major Jewish Festivals</h1>
+      <p class="intro-text">
+        Judaism has three major pilgrimage festivals: Passover, Shavuot, and Sukkot.
+        These festivals are not simply acts of memory, but moments of re-enactment.
+        Through an act of imagination during festivals, Jews form themselves as one
+        community with the Israelites who, for example, followed Moses out of Egypt.
+      </p>
+    </section>
+
+    <section class="cards-grid">
+
+      <!-- Passover -->
+      <article class="festival-card" aria-expanded="false">
+        <div class="festival-inner">
+          <button class="festival-toggle" type="button" aria-expanded="false">
+            <div class="festival-header-text">
+              <h2 class="festival-name">Passover (Pesach)</h2>
+              <p class="festival-tagline">Festival of liberation from Egypt</p>
+            </div>
+            <span class="festival-icon" aria-hidden="true">›</span>
+          </button>
+
+          <div class="festival-body" hidden>
+            <span class="festival-label">Passover</span>
+            <p>
+              Passover celebrates the story of the Israelites' liberation from Egypt.
+              The Hebrew name for Passover (Pesach) means “passed over,” referring to
+              the book of Exodus when God “passed over” the doors of the Israelites
+              during a plague that killed all of the Egyptian firstborn.
+            </p>
+            <p>
+              During the eight days of Passover, Jews observe dietary restrictions,
+              such as avoiding leavened bread. Central to Passover is the Seder, a
+              ritual meal with different steps to help Jews relive the experience of
+              being liberated from Egypt.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shavuot -->
+      <article class="festival-card" aria-expanded="false">
+        <div class="festival-inner">
+          <button class="festival-toggle" type="button" aria-expanded="false">
+            <div class="festival-header-text">
+              <h2 class="festival-name">Shavuot</h2>
+              <p class="festival-tagline">Festival of Weeks and Matan Torah</p>
+            </div>
+            <span class="festival-icon" aria-hidden="true">›</span>
+          </button>
+
+          <div class="festival-body" hidden>
+            <span class="festival-label">Shavuot</span>
+            <p>
+              Shavuot, or the Festival of Weeks, is celebrated seven weeks after Passover
+              and commemorates Matan Torah, the day when God gave the Torah to the people
+              at Mount Sinai.
+            </p>
+            <p>
+              A hallmark of Shavuot is all-night study sessions, symbolizing a willingness
+              to stay awake to receive God’s law. Modern gatherings can also feature social
+              debates, arts and culture, cheese tastings, and even yoga.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sukkot -->
+      <article class="festival-card" aria-expanded="false">
+        <div class="festival-inner">
+          <button class="festival-toggle" type="button" aria-expanded="false">
+            <div class="festival-header-text">
+              <h2 class="festival-name">Sukkot</h2>
+              <p class="festival-tagline">Festival of booths and wilderness wanderings</p>
+            </div>
+            <span class="festival-icon" aria-hidden="true">›</span>
+          </button>
+
+          <div class="festival-body" hidden>
+            <span class="festival-label">Sukkot</span>
+            <p>
+              Sukkot remembers the Israelites' 40-year wanderings in the wilderness after
+              their exodus from Egypt. During Sukkot, Jews eat and often sleep in a
+              temporary booth called a sukkah, which symbolizes divine protection.
+            </p>
+            <p>
+              After their liberation from Egypt, clouds of glory sheltered the Israelites
+              on their way to the Promised Land. These makeshift huts are covered by roofs
+              made of natural materials like corn stalks or branches.
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    // Tap / click to reveal behavior
+    (function () {
+      const cards = document.querySelectorAll(".festival-card");
+
+      cards.forEach(card => {
+        const button = card.querySelector(".festival-toggle");
+        const body = card.querySelector(".festival-body");
+
+        button.addEventListener("click", () => {
+          const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+          // Toggle current card
+          button.setAttribute("aria-expanded", String(!isExpanded));
+          card.setAttribute("aria-expanded", String(!isExpanded));
+          body.hidden = isExpanded ? true : false;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

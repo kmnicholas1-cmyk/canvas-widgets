@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compilation of the Tanakh Timeline</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f7f9fc;
+      color: #2b3a50;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .timeline-container {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 3rem;
+      font-size: 1.8rem;
+      color: #2b3a50;
+    }
+
+    .timeline {
+      position: relative;
+      margin: 0 auto;
+      padding: 0;
+      border-top: 3px solid #3b6ea5;
+    }
+
+    .event {
+      position: relative;
+      padding-top: 2rem;
+    }
+
+    .event-dot {
+      width: 14px;
+      height: 14px;
+      background-color: #3b6ea5;
+      border-radius: 50%;
+      position: absolute;
+      top: -8px;
+      left: var(--x-position);
+      transform: translateX(-50%);
+    }
+
+    .event-line {
+      width: 2px;
+      height: 50px;
+      background-color: #3b6ea5;
+      position: absolute;
+      top: 6px;
+      left: var(--x-position);
+      transform: translateX(-50%);
+    }
+
+    .event-content {
+      position: absolute;
+      top: 60px;
+      left: var(--x-position);
+      transform: translateX(-50%);
+      max-width: 240px;
+      text-align: center;
+    }
+
+    .event-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+      color: #1d3557;
+    }
+
+    .event-desc {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #4a5a70;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1.5rem; }
+
+      .event-content {
+        max-width: 160px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="timeline-container">
+    <h1>Compilation of the Tanakh</h1>
+
+    <div class="timeline">
+
+      <div class="event" style="--x-position: 10%;">
+        <div class="event-dot"></div>
+        <div class="event-line"></div>
+        <div class="event-content">
+          <div class="event-title">c. 722 BCE</div>
+          <div class="event-desc">Fall of the northern kingdom of Israel</div>
+        </div>
+      </div>
+
+      <div class="event" style="--x-position: 25%;">
+        <div class="event-dot"></div>
+        <div class="event-line"></div>
+        <div class="event-content">
+          <div class="event-title">586 BCE</div>
+          <div class="event-desc">Destruction of the First Temple and fall of Jerusalem</div>
+        </div>
+      </div>
+
+      <div class="event" style="--x-position: 45%;">
+        <div class="event-dot"></div>
+        <div class="event-line"></div>
+        <div class="event-content">
+          <div class="event-title">c. 450–350 BCE</div>
+          <div class="event-desc">Compilation of the Torah (first five books) and the Prophets</div>
+        </div>
+      </div>
+
+      <div class="event" style="--x-position: 60%;">
+        <div class="event-dot"></div>
+        <div class="event-line"></div>
+        <div class="event-content">
+          <div class="event-title">c. 200 BCE</div>
+          <div class="event-desc">Compilation of the Writings, including Psalms, Proverbs, and other books</div>
+        </div>
+      </div>
+
+      <div class="event" style="--x-position: 78%;">
+        <div class="event-dot"></div>
+        <div class="event-line"></div>
+        <div class="event-content">
+          <div class="event-title">c. 100 CE</div>
+          <div class="event-desc">Canonization of the Tanakh (Hebrew Bible) by the Pharisees</div>
+        </div>
+      </div>
+
+      <div class="event" style="--x-position: 92%;">
+        <div class="event-dot"></div>
+        <div class="event-line"></div>
+        <div class="event-content">
+          <div class="event-title">c. 300 CE</div>
+          <div class="event-desc">Standardization of the Masoretic Text, the authoritative Hebrew version of the Tanakh</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
